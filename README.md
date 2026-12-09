@@ -6,7 +6,7 @@ People OSINT Console puts all the messy, unorganized data that you get from usin
 
 Works natively on Windows (`PeopleOSINTConsole.exe`) and Android (`PeopleOSINT-android.apk`).
 
-> **Download the latest release:** [GitHub Releases](https://github.com/PeterPotter1980/people-osint-console/releases)
+> **No prebuilt binaries.** This fork does not ship or link to any downloadable `.exe` / `.apk`. Both are built from the source in this repository by the GitHub Actions workflow in `.github/workflows/build.yml` (see [Building](#building-the-exe-and-apk-yourself)).
 
 ---
 
@@ -85,7 +85,7 @@ Instead of dumping walls of raw text, the built-in analyzer correlates everythin
 
 ### Windows (`PeopleOSINTConsole.exe`)
 
-1. Download **`PeopleOSINTConsole.exe`** from the [Releases](https://github.com/PeterPotter1980/people-osint-console/releases) page.
+1. Build **`PeopleOSINTConsole.exe`** yourself (see [Building](#building-the-exe-and-apk-yourself)) — do not download it from third-party release pages.
 2. **Double-click** `PeopleOSINTConsole.exe` — the console starts locally and opens in your web browser automatically.
 3. **Start scanning right away:** All built-in custom scanners (breach exposure, public records, web people search, PGP keyservers, rich profiles, domain intel, and offline phone lookup) work immediately with zero extra setup.
 4. Add the optional community CLI tools in one click: Click the **Install Missing Prerequisites** button inside the app's setup banner (or run `PeopleOSINTConsole.exe --install-deps` in a terminal) to automatically install `maigret`, `sherlock`, `holehe`, `phoneinfoga`, `exiftool`, and the rest of the external tools.
@@ -97,7 +97,7 @@ Instead of dumping walls of raw text, the built-in analyzer correlates everythin
 
 Android (`PeopleOSINT-android.apk`)
 
-1. Download PeopleOSINT-android.apk from the [Releases](https://github.com/PeterPotter1980/people-osint-console/releases) page on your phone and install it (allow installing apps from your browser/files app if prompted).
+1. Build `PeopleOSINT-android.apk` yourself (see [Building](#building-the-exe-and-apk-yourself)), copy it to your phone and install it (allow installing apps from your files app if prompted).
 2. Open People OSINT Console — no PC, no remote server, and no Termux required.
 
 Everything runs directly on your device:
@@ -122,6 +122,18 @@ The dashboard opens at `http://127.0.0.1:8765`. To build a standalone Windows ex
 ```bash
 python -m PyInstaller --noconfirm PeopleOSINTConsole.spec
 ```
+
+### Building the EXE and APK yourself
+
+The workflow `.github/workflows/build.yml` builds both artifacts from this repository's source on GitHub-hosted runners:
+
+1. Enable Actions on your fork (**Actions** tab → *I understand my workflows, go ahead and enable them*).
+2. Run **Actions → Build EXE and APK → Run workflow** (it also runs on every push that touches the source).
+3. Download the `PeopleOSINTConsole-windows` and `PeopleOSINT-android` artifacts from the finished run. Each contains a `SHA256SUMS.txt`.
+
+The APK is a debug build signed with a throwaway key generated on the runner, so uninstall the previous build before installing a newer one.
+
+To build locally instead: `python -m PyInstaller --noconfirm PeopleOSINTConsole.spec` on Windows, and `./gradlew assembleDebug` inside `android-app/` with the Android SDK installed.
 
 ---
 

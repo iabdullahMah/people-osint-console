@@ -2,6 +2,8 @@ fastapi
 uvicorn
 httpx
 pydantic
+python-multipart
 phonenumbers
+pillow
 google-genai
 pyinstaller
